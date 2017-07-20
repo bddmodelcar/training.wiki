@@ -1,4 +1,4 @@
-Notes copied from an original eMail: (Eventually partially outdated, Unstructured)
+### Notes copied from an original eMail: (Eventually partially outdated, Unstructured)
 
 The car system depends on independent component: Ubuntu, TX1/Jetpack, stereolab’s zed_ros_wrapper, Caffe, pytorch, opencv2 and ROS.
 
