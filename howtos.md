@@ -1,2 +1,2 @@
-[[Setup Car Software From Scratch|carSWfromScratch]]
+[[Setup Car Software From Scratch|carSoftwareFromScratch]]
 
