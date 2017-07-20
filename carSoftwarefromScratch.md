@@ -1,6 +1,8 @@
-The car system depends on six independent components outside my control: Ubuntu, TX1/Jetpack, stereolab’s zed_ros_wrapper, Caffe and ROS. These need to work together seamlessly. In August 2016 Gregary Kahn and I got everything working nicely. Since that time, every one of these six systems has had updates. Without thinking deeply, we can assume that there will be some difficulty integrating them together again. I spend a lot of time getting them to play nicely together and almost succeeded in the end, but the zed_ros_wrapper was one challenge too many. Then I asked, Why not go back to the original and perfectly good system? This is what I am doing. I am attempting to get a flash of this to you so that you can install it in 20 minutes. Otherwise, the four hour install will be necessary.
+Notes copied from an original eMail: (Eventually partially outdated, Unstructured)
 
-I made a mistake when I sent you the car, I should have included an HDMI to HDMI-mini cable. Hopefully you have one of these. You need this to plug into the TX1 (the port is on top, perhaps obscured by electrical tape and cables) so that you can use the Ubuntu GUI with a monitor in order to set your network preferences. If you are adept at Ubuntu Linux, you can also do this ‘blind’ by plugging a keyboard into a USB port and typing the necessary configuration commands. This is pretty simple. Power up the TX1 by plugging in the battery. Wait a few minutes to insure it is up. Then type Ctrl-Alt-F1 which will put you into a login terminal outside the GUI. Type in ubuntu as username, the type in ubuntu as password. Wait a moment, then you should be logged in and on a command line. Now type:
+The car system depends on independent component: Ubuntu, TX1/Jetpack, stereolab’s zed_ros_wrapper, Caffe, pytorch, opencv2 and ROS.
+
+You need this to connect to the mini-HDMI port for display of the TX1 (the port is on top, perhaps obscured by electrical tape and cables) so that you can use the Ubuntu GUI with a monitor in order to set your network preferences. If you are adept at Ubuntu Linux, you can also do this ‘blind’ by plugging a keyboard into a USB port and typing the necessary configuration commands. This is pretty simple. Power up the TX1 by plugging in the battery. Wait a few minutes to insure it is up. Then type Ctrl-Alt-F1 which will put you into a login terminal outside the GUI. Type in ubuntu as username, the type in ubuntu as password. Wait a moment, then you should be logged in and on a command line. Now type:
 
  nmcli d wifi connect “--your wifi network name here--” password “--your password here--”
 
@@ -14,12 +16,9 @@ Password: ubuntu.
 
 It helps to put in a public-key system of course. Now you don’t need the hdmi cable anymore, you have complete control. Note that sudo is set to a no-password state.
 
-
 In the meantime, if you have your TX1, let’s start setting that up. I’m having difficulty making a copy of the necessary folder (it doesn’t want to zip), but in the worst case you can install by hand, perhaps not a bad idea because then you will know what is involved. Then make your own clone for replication.
 
-As I told Joe, the car design I sent you has a strange flaw. Some cars work perfectly (including the one I sent you), whereas others develop strange loss of video frames that I have not with previous designs. The nice thing about the new design is the low center of gravity. This kind of car can take extremely rough treatment (rolling down hills, hard crashes). I hope to discover why some cars fail.
-
-In the meantime I have started a new and much simpler design. You might ask, why not install the TX1 development board directly in the car? The answer was, “It doesn’t fit in the roll cage and we depend on the roll cage for protection.” But with the introduction of the tough outer car bodies this requirement is relaxed and it finally dawned on me to try installing the TX1 dev board as it is. It doesn’t fit, of course, but with a little bit of cutting of the roll cage (which I repair with bamboo and tie-wraps) I can get it in there at a funny angle. It seems to work well, with very stable video. The penalty is that the car has a noticeably higher center of gravity which causes trouble when turning on hills. The robustness of this system to extreme stress has not been tested, though the usual rollovers seem to cause no harm.
+You might ask, why not install the TX1 development board directly in the car? The answer was, “It doesn’t fit in the roll cage and we depend on the roll cage for protection.” But with the introduction of the tough outer car bodies this requirement is relaxed and it finally dawned on me to try installing the TX1 dev board as it is. It doesn’t fit, of course, but with a little bit of cutting of the roll cage (which I repair with bamboo and tie-wraps) I can get it in there at a funny angle. It seems to work well, with very stable video. The penalty is that the car has a noticeably higher center of gravity which causes trouble when turning on hills. The robustness of this system to extreme stress has not been tested, though the usual rollovers seem to cause no harm.
 
 I have also modified the ROS files so that the only Arduino necessary is the motor/servo arduino. That means the IMU and GPS/LED arduinos can be left out, greatly simplifying construction. I am going to branch my car design into a very small number of super research cars with all sensors, and a large number of camera-only cars which need to be simple to build.
 
@@ -27,11 +26,6 @@ Once you have access to the TX1, we can go over some basic updates. I have a car
 
 The new network (z2_color.caffemodel) is much more impressive than the original (z2.caffemodel), though it is still an ultra simple model. So I think there are very cool things to be down with even the most simplified version of these cars.
 
-
-
-
-
-21 December 2016 - 
 
 When starting ROS (rla), pay close attention to the text scrolling by. I keep one finger on the CONTROL key and watch out for any red text, at which point I type ‘C’. For example, if you fail to put in the flash drive, you will get an error, but because ros is a multi-node system, an error does not immediately cause it to halt. When everything is set up properly, the ROS system is very reliable.
 
