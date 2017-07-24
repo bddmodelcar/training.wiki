@@ -4,4 +4,6 @@
 
 [[Code|Code]]
 
+[[How To's|How To's]]
+
 [[Comments|comments]]
